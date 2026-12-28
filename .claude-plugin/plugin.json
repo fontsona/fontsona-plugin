@@ -1,0 +1,16 @@
+{
+  "name": "fontsona",
+  "displayName": "Fontsona",
+  "version": "0.1.0",
+  "description": "Connects Claude Code to Fontsona, where you choose fonts and type settings once. The pages, slides and documents Claude makes then use them, with ready-to-paste CSS and a matching font for each language in the text.",
+  "author": {
+    "name": "Fontsona",
+    "email": "hello@fontsona.ai",
+    "url": "https://fontsona.ai"
+  },
+  "homepage": "https://fontsona.ai/docs/",
+  "privacyPolicyUrl": "https://fontsona.ai/privacy/",
+  "repository": "https://github.com/ChiZhangcn/fontsona-plugin",
+  "license": "MIT",
+  "keywords": ["fonts", "typography", "font-pairing", "brand-fonts", "web-fonts", "css", "cjk", "design", "mcp"]
+}

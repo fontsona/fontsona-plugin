@@ -1,0 +1,19 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "fontsona",
+  "description": "The Fontsona plugin for Claude Code: your fonts and type settings in what Claude makes.",
+  "owner": {
+    "name": "Fontsona",
+    "email": "hello@fontsona.ai"
+  },
+  "plugins": [
+    {
+      "name": "fontsona",
+      "source": "./",
+      "description": "Connects Claude Code to Fontsona, where you choose fonts and type settings once. The pages, slides and documents Claude makes then use them, with ready-to-paste CSS and a matching font for each language in the text.",
+      "homepage": "https://fontsona.ai/docs/",
+      "category": "design",
+      "keywords": ["fonts", "typography", "font-pairing", "brand-fonts", "web-fonts", "css", "cjk"]
+    }
+  ]
+}
