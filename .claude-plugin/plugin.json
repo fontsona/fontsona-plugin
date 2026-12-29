@@ -10,7 +10,7 @@
   },
   "homepage": "https://fontsona.ai/docs/",
   "privacyPolicyUrl": "https://fontsona.ai/privacy/",
-  "repository": "https://github.com/ChiZhangcn/fontsona-plugin",
+  "repository": "https://github.com/fontsona/fontsona-plugin",
   "license": "MIT",
   "keywords": ["fonts", "typography", "font-pairing", "brand-fonts", "web-fonts", "css", "cjk", "design", "mcp"]
 }

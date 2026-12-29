@@ -1,21 +1,37 @@
-# Fontsona for Claude Code
+# Fontsona
 
-Ask for a page with no font named and Claude picks one for you. This plugin lets it ask first.
+Ask an AI tool for a page with no font named and it picks one for you. Fontsona lets it ask first.
 
-You choose fonts, sizes and spacing once at [fontsona.ai](https://fontsona.ai): fonts you hold a licence for, or open-source ones from more than 3,500 families. When Claude Code builds a page, a slide or a document, it reads that choice and writes the CSS from it. Text in Chinese, Japanese, Korean, Cyrillic, Arabic, Devanagari or Thai gets a font of its own, matched to the Latin one in size, weight and baseline.
+![The same example page twice: on the left in Inter, on the right in the fonts of a preset](https://raw.githubusercontent.com/fontsona/fontsona-plugin/main/assets/before-after.png)
 
-## Install
+*An example page. Only the fonts changed.*
 
-In Claude Code:
+You choose fonts, sizes and spacing once at [fontsona.ai](https://fontsona.ai): fonts you hold a licence for, or open-source ones from more than 3,500 families. When your AI tool builds a page, a slide or a document, it reads that choice through this MCP server and gets the CSS for it. Text in Chinese, Japanese, Korean, Cyrillic, Arabic, Devanagari or Thai gets a font of its own, matched to the Latin one in size, weight and baseline.
+
+The server runs at `https://fontsona.ai/mcp`, so there is nothing to host and no key to paste. This repository holds the instructions and the plugin for Claude Code, not the server's code.
+
+## Connect
+
+**VS Code**: open [this install link](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522fontsona%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Ffontsona.ai%252Fmcp%2522%257D) and press *Install*. Or run *MCP: Add Server* from the Command Palette, choose *HTTP* and enter `https://fontsona.ai/mcp`.
+
+**GitHub Copilot CLI**
 
 ```
-/plugin marketplace add ChiZhangcn/fontsona-plugin
+copilot mcp add --transport http fontsona https://fontsona.ai/mcp
+```
+
+**Claude Code**
+
+```
+/plugin marketplace add fontsona/fontsona-plugin
 /plugin install fontsona@fontsona
 ```
 
-Then type `/mcp`, choose fontsona, sign in and approve on the page that opens. Signing in for the first time creates a free account.
+Then type `/mcp`, choose fontsona and sign in. If you have added the server before with `claude mcp add`, remove that one first (`claude mcp remove fontsona`), so the tools are not there twice.
 
-If you have added the server before with `claude mcp add`, remove that one first (`claude mcp remove fontsona`), so the tools are not there twice.
+**Claude, ChatGPT, Codex, Gemini CLI, Antigravity**: the steps are in the [docs](https://fontsona.ai/docs/).
+
+When the server starts for the first time, your browser opens a page where you sign in, with Google or an e-mailed link, and approve. If you have no account yet, this makes a free one.
 
 ## Things to ask
 
@@ -25,25 +41,38 @@ If you have added the server before with `claude mcp add`, remove that one first
 
 If you have no fonts of your own yet, start from one of the [123 ready-made sets](https://fontsona.ai/presets/).
 
-## What the plugin contains
+## The main tools
 
-One file that matters: `.mcp.json`, with the address of the Fontsona server, `https://fontsona.ai/mcp`. There are no hooks, no scripts and no commands, and nothing is downloaded to your computer. Sign-in is OAuth, so there is no key to paste.
+- `get_profile` reads the presets you saved, so that "use preset 2" works.
+- `resolve` turns a preset, the languages of the page and its kind into a font and weight for each role, one stylesheet, and the problems to tell you about, such as missing characters.
+- `search` finds fonts by mood, look or use, among yours and the open-source ones.
+- `similar` finds the families closest to an open-source font or one of yours.
+- `get_font_card` returns what we measured in a font and what it suits.
+- `check` says whether a font has the characters and weights a text needs.
+- `save_preset` saves a preset, when you ask for it.
+- `report_usage` adds what was made to the Activity page of your account.
 
-- **What is sent**: what each tool call needs, such as the kind of page you want, the words to check, or a font's name. Text passed to the checker is not kept, other inputs are stored only as a summary, and every call is listed on the Activity page of your account. The [Privacy Policy](https://fontsona.ai/privacy/) has the details.
-- **What it can change**: two tools write to your Fontsona account. One saves a preset when you ask for it, the other notes what was made with a preset. The others only read.
-- **What it costs**: tool calls are free on every plan. The free plan holds 3 font families and 3 presets; the paid plans are on the [pricing page](https://fontsona.ai/pricing/).
+The last two write to your Fontsona account. The others only read.
+
+## What is sent, and what it costs
+
+- **Sent**: what each call needs, such as the kind of page, the words to check or a font's name. The text you have checked and the words of a search are not kept. Each call is listed on your Activity page with a one-line summary. The [Privacy Policy](https://fontsona.ai/privacy/) has the details.
+- **On your computer**: the plugin has no hooks, scripts or commands of its own. When you keep a page that uses your own fonts, your assistant may save those font files beside it. For a PowerPoint file it may run our npm package, which puts Google Fonts families inside it.
+- **Cost**: calls are free on every plan. The free plan holds 3 font families of your own and 3 presets. The paid plans are on the [pricing page](https://fontsona.ai/pricing/).
 
 Fontsona does not sell or grant font licences. Each font keeps its own.
 
 ## Remove it
 
-```
-/plugin uninstall fontsona@fontsona
-```
+- VS Code: run *MCP: Show Installed Servers*, right-click fontsona and choose *Uninstall*.
+- Copilot CLI: `copilot mcp remove fontsona`
+- Claude Code: `/plugin uninstall fontsona@fontsona`
+
+To end its access as well, disconnect it on the Connect page of your account.
 
 ## More
 
-- [Docs](https://fontsona.ai/docs/), also for ChatGPT, Codex and other tools
+- [Docs](https://fontsona.ai/docs/)
 - [Custom fonts in Claude](https://fontsona.ai/guides/custom-fonts-in-claude/)
 - [Font MCP servers compared](https://fontsona.ai/guides/font-mcp-servers-compared/)
 
